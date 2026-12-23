@@ -1,5 +1,5 @@
 
-# Windows Anti-Analysis & Anti-Debugging Research Library (C++)
+# Windows Anti-Analysis & Anti-Debugging Research Library 
 
 ## 🔍 Overview
 This is an advanced, header-only C++ research library designed to detect, signal, and respond to the presence of debuggers and analysis environments. It implements a multi-layered defense strategy, covering User-mode APIs, Kernel-mode flags, and hardware-level timing discrepancies.
