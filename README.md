@@ -2,12 +2,12 @@
 # Windows Anti-Analysis & Anti-Debugging Research Library 
 
 ## 🔍 Overview
-This is an advanced, header-only C++ research library designed to detect, signal, and respond to the presence of debuggers and analysis environments. It implements a multi-layered defense strategy, covering User-mode APIs, Kernel-mode flags, and hardware-level timing discrepancies.
+This is a header-only research library designed to detect, signal, and respond to the presence of debuggers and analysis environments. It implements a multi-layered defense strategy, covering User-mode APIs, Kernel-mode flags, and hardware-level timing checks.
 
 In modern malware development, these techniques (MITRE ATT&CK T1497) are essential for protecting payloads from automated sandboxes and manual reverse engineering.
 
 ## 🛠️ Implementation Details
-To make it truly advanced,this library goes beyond simple Windows API calls like IsDebuggerPresent() and instead use low-level system interactions that are harder for analysts to hook or patch. 
+This library goes beyond simple Windows API calls like IsDebuggerPresent() and instead use low-level system interactions that are harder for analysts to hook or patch. 
 Core Anti-Debugging Categories implemented are
  * Environmental Artifact Checks: Search for "telltale signs" of a debugger's presence.
  * PEB Flags: Directly read the Process Environment Block (PEB) to check flags like BeingDebugged or NtGlobalFlag without using official APIs.
@@ -20,7 +20,7 @@ Core Anti-Debugging Categories implemented are
  * System Call Evasion: Instead of calling ntdll.dll functions that analysts often hook, use Direct Syscalls. This allows the library to talk directly to the kernel, bypassing user-mode    monitoring tools.
    
 ## 🛠️ Advanced Detection Vectors (5-Path Analysis)
-This library implements five distinct paths to identify and neutralize analysis environments:
+This library implements five distinct paths to identify analysis environments:
 
 1. **PEB Internal Inspection:** Direct parsing of the Process Environment Block to monitor the `BeingDebugged` flag, bypassing standard API hooks.
 2. **Heap Flag Analysis:** Monitoring `ForceFlags` and `Flags` within the process heap, which exhibit specific patterns when a user-mode debugger is attached.
@@ -47,8 +47,7 @@ This library implements five distinct paths to identify and neutralize analysis 
 ## 📂 Project Structure
 - **`Antidebug.h`**: The core library containing all detection logic and macros.
 - **`main.cpp`**: A Proof-of-Concept (PoC) demonstrating integration and conditional execution flow.
-## 📚 Industry References & Benchmarks
-This library was developed by researching industry-standard protection frameworks and advanced evasion techniques. 
+## 📚 References 
 
 *   **[antidbg (Windows)](https://github.com/NotRequiem/antidbg)**: A specialized x64 user-mode library utilized for its implementation of **direct syscalls** and multi-vector detection       logic.
 *   **[Hades-AntiDebug](https://github.com/Giannis101/Hades-AntiDebug)**: An advanced reference for bypassing user-mode hooks through the use of **undocumented kernel functions**.
